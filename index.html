@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Студия Кухонь — Кухни на заказ напрямую с фабрики</title>
-  <meta name="description" content="Кухни на заказ напрямую с фабрики с точным расчётом цены за 60 секунд. Онлайн-калькулятор, бесплатный 3D-замер, рассрочка 0% и гарантия 5 лет.">
+  <meta id="meta-description" name="description" content="Кухни на заказ напрямую с фабрики с точным расчётом цены за 60 секунд. Онлайн-калькулятор, бесплатный 3D-замер, рассрочка 0% и гарантия 5 лет.">
   <meta name="theme-color" content="#313131">
+  <script src="config.js"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23313131'/%3E%3Crect x='24' y='24' width='6' height='6' rx='1.5' fill='%2311BD6C'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF'%3E%D0%A1%3C/text%3E%3C/svg%3E">
 
   <!-- Google Fonts: Montserrat (Headings, Buttons, Prices) + Nunito Sans (Body) -->
@@ -580,6 +581,23 @@ img, video { max-width: 100%; height: auto; }
     .btn-messenger-wa:hover {
       background-color: #1EBE5B;
     }
+    .btn-messenger-vk {
+      background-color: #0077FF;
+      color: #FFFFFF;
+    }
+    .btn-messenger-vk:hover {
+      background-color: #0063D6;
+    }
+    .input-error {
+      border-color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+    }
+    .whitespace-nowrap {
+      white-space: nowrap;
+    }
+    .min-w-fit {
+      min-width: fit-content;
+    }
     @media (prefers-reduced-motion: reduce) {
       .page-section, .calc-step, .mobile-menu-overlay, .mobile-menu-panel, .mob-nav-link, .burger-bar {
         animation: none !important;
@@ -782,7 +800,7 @@ img, video { max-width: 100%; height: auto; }
           </div>
           <div class="min-w-0">
             <div class="font-heading font-extrabold text-[13px] sm:text-base tracking-tight uppercase text-wrenCharcoal leading-none truncate js-brand-name">Студия Кухонь</div>
-            <div class="text-[11px] text-wrenMuted mt-0.5 truncate">Собственное производство и монтаж под ключ</div>
+            <div class="text-[11px] text-wrenMuted mt-0.5 truncate js-brand-tagline">Собственное производство и монтаж под ключ</div>
           </div>
         </button>
 
@@ -838,7 +856,7 @@ img, video { max-width: 100%; height: auto; }
         <button onclick="navigateTo('reviews')" data-mob-nav="reviews" class="mob-nav-link block w-full text-left px-3.5 py-2.5 rounded-wren font-heading text-sm font-semibold text-wrenCharcoal hover:bg-wrenSurface">Отзывы и контакты</button>
       </div>
       <div class="px-4 py-3 bg-wrenSurface border-t border-wrenBorder flex items-center justify-between text-xs">
-        <span class="text-wrenMuted font-medium">Ежедневно 09:00 – 21:00</span>
+        <span class="text-wrenMuted font-medium js-brand-hours">Ежедневно 09:00 – 21:00</span>
         <a href="tel:+79991234567" class="font-heading font-bold text-wrenCharcoal hover:text-wrenGreen tabular-nums js-brand-phone-link js-brand-phone">+7 (999) 123-45-67</a>
       </div>
     </div>
@@ -861,7 +879,7 @@ img, video { max-width: 100%; height: auto; }
             <div class="lg:col-span-6 space-y-5 sm:space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-wrenBorder text-xs font-semibold text-wrenCharcoal shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-wrenGreen shrink-0"></span>
-                <span><span class="js-brand-name">Студия Кухонь</span> • Собственное производство и монтаж под ключ</span>
+                <span><span class="js-brand-name">Студия Кухонь</span> • <span class="js-brand-hero-badge">Собственное производство и монтаж под ключ</span></span>
               </div>
 
               <h1 class="font-heading h1-tight text-[26px] sm:text-4xl lg:text-[42px] font-extrabold text-wrenCharcoal leading-[1.13]">
@@ -893,30 +911,30 @@ img, video { max-width: 100%; height: auto; }
             <div class="lg:col-span-6">
               <div class="rounded-wren-lg overflow-hidden border border-wrenBorder shadow-lg bg-white">
                 <div class="relative img-fallback aspect-[4/3] overflow-hidden">
-                  <img src="images/minimal.png"
+                  <img id="hero-project-img" src="images/minimal.png"
                        alt="Кухня Нордик Остров — Минимализм с островом"
                        class="img-wren">
                   <!-- Desktop/Tablet floating Wren spec card -->
                   <div class="hidden sm:flex absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-wren border border-wrenBorder shadow-md items-center gap-4">
                     <div>
-                      <div class="micro-label text-[10px] font-bold text-wrenGreen">Проект «Нордик Остров»</div>
-                      <div class="font-heading font-extrabold text-base text-wrenCharcoal tabular-nums">от 280 000 ₽</div>
+                      <div class="micro-label text-[10px] font-bold text-wrenGreen js-hero-title">Проект «Нордик Остров»</div>
+                      <div class="font-heading font-extrabold text-base text-wrenCharcoal tabular-nums js-hero-price">от 280 000 ₽</div>
                     </div>
                     <div class="pl-4 border-l border-wrenBorder">
                       <div class="text-[10px] text-wrenMuted uppercase font-heading font-bold">Срок</div>
-                      <div class="font-heading font-bold text-sm text-wrenCharcoal">21 день</div>
+                      <div class="font-heading font-bold text-sm text-wrenCharcoal js-hero-term">21 день</div>
                     </div>
                   </div>
                 </div>
                 <!-- Clean mobile docked caption so photo is never covered on 375px -->
                 <div class="sm:hidden px-4 py-3 bg-white border-t border-wrenBorder flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <div class="micro-label text-[10px] font-bold text-wrenGreen truncate">Проект «Нордик Остров»</div>
-                    <div class="font-heading font-extrabold text-sm text-wrenCharcoal tabular-nums">от 280 000 ₽</div>
+                    <div class="micro-label text-[10px] font-bold text-wrenGreen truncate js-hero-title">Проект «Нордик Остров»</div>
+                    <div class="font-heading font-extrabold text-sm text-wrenCharcoal tabular-nums js-hero-price">от 280 000 ₽</div>
                   </div>
                   <div class="pl-3 border-l border-wrenBorder text-right shrink-0">
                     <div class="text-[10px] text-wrenMuted uppercase font-heading font-bold">Срок</div>
-                    <div class="font-heading font-bold text-xs text-wrenCharcoal">21 день</div>
+                    <div class="font-heading font-bold text-xs text-wrenCharcoal js-hero-term">21 день</div>
                   </div>
                 </div>
               </div>
@@ -1481,17 +1499,17 @@ img, video { max-width: 100%; height: auto; }
                     <button type="button" onclick="selectCountertop('HPL')" data-countertop="HPL" class="calc-countertop-btn wren-selectable p-3.5 pr-9 rounded-wren border-2 border-wrenBorder hover:border-wrenCharcoal/40 text-left transition-all">
                       <span class="wren-check-badge">✓</span>
                       <div class="font-heading font-bold text-xs sm:text-sm text-wrenCharcoal">Компакт-плита HPL</div>
-                      <div class="text-[11px] text-wrenMuted mt-0.5">100% водостойкая (+24 000 ₽)</div>
+                      <div class="text-[11px] text-wrenMuted mt-0.5">100% водостойкая (<span data-ct-price="HPL">+24 000 ₽</span>)</div>
                     </button>
                     <button type="button" onclick="selectCountertop('Акриловый камень')" data-countertop="Акриловый камень" class="calc-countertop-btn wren-selectable p-3.5 pr-9 rounded-wren border-2 border-wrenBorder hover:border-wrenCharcoal/40 text-left transition-all">
                       <span class="wren-check-badge">✓</span>
                       <div class="font-heading font-bold text-xs sm:text-sm text-wrenCharcoal">Акриловый камень</div>
-                      <div class="text-[11px] text-wrenMuted mt-0.5">Бесшовные стыки (+42 000 ₽)</div>
+                      <div class="text-[11px] text-wrenMuted mt-0.5">Бесшовные стыки (<span data-ct-price="Акриловый камень">+42 000 ₽</span>)</div>
                     </button>
                     <button type="button" onclick="selectCountertop('Кварцевый агломерат')" data-countertop="Кварцевый агломерат" class="calc-countertop-btn wren-selectable p-3.5 pr-9 rounded-wren border-2 border-wrenBorder hover:border-wrenCharcoal/40 text-left transition-all">
                       <span class="wren-check-badge">✓</span>
                       <div class="font-heading font-bold text-xs sm:text-sm text-wrenCharcoal">Кварцевый агломерат</div>
-                      <div class="text-[11px] text-wrenMuted mt-0.5">93% кварца, не боится жара (+68 000 ₽)</div>
+                      <div class="text-[11px] text-wrenMuted mt-0.5">93% кварца, не боится жара (<span data-ct-price="Кварцевый агломерат">+68 000 ₽</span>)</div>
                     </button>
                   </div>
                 </div>
@@ -1510,12 +1528,12 @@ img, video { max-width: 100%; height: auto; }
                     <button type="button" onclick="selectHardware('Hettich')" data-hardware="Hettich" class="calc-hardware-btn wren-selectable is-selected p-4 pr-9 rounded-wren-lg border-2 border-wrenGreen bg-wrenGreenTint text-left transition-all">
                       <span class="wren-check-badge">✓</span>
                       <div class="font-heading font-bold text-sm text-wrenCharcoal">Hettich (Германия)</div>
-                      <div class="text-xs text-wrenMuted mt-1">Оптимальный выбор (+18 000 ₽)</div>
+                      <div class="text-xs text-wrenMuted mt-1">Оптимальный выбор (<span data-hw-price="Hettich">+18 000 ₽</span>)</div>
                     </button>
                     <button type="button" onclick="selectHardware('Blum')" data-hardware="Blum" class="calc-hardware-btn wren-selectable p-4 pr-9 rounded-wren-lg border-2 border-wrenBorder hover:border-wrenCharcoal/40 text-left transition-all">
                       <span class="wren-check-badge">✓</span>
                       <div class="font-heading font-bold text-sm text-wrenCharcoal">Blum (Австрия)</div>
-                      <div class="text-xs text-wrenMuted mt-1">Премиум 100 000 циклов (+38 000 ₽)</div>
+                      <div class="text-xs text-wrenMuted mt-1">Премиум 100 000 циклов (<span data-hw-price="Blum">+38 000 ₽</span>)</div>
                     </button>
                   </div>
                 </div>
@@ -1528,14 +1546,14 @@ img, video { max-width: 100%; height: auto; }
                         <input type="checkbox" id="opt-light" onchange="toggleOption('light', this.checked)" class="w-4 h-4 accent-[#11BD6C] shrink-0">
                         <span class="text-xs sm:text-sm font-semibold text-wrenCharcoal">Подсветка рабочей зоны (LED сенсор)</span>
                       </span>
-                      <span class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+10 000 ₽</span>
+                      <span data-opt-price="light" class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+10 000 ₽</span>
                     </label>
                     <label class="flex items-center justify-between gap-3 p-3.5 rounded-wren bg-wrenSurface border border-wrenBorder cursor-pointer hover:border-wrenGreen transition-colors">
                       <span class="flex items-center gap-3 min-w-0">
                         <input type="checkbox" id="opt-appliances" onchange="toggleOption('appliances', this.checked)" class="w-4 h-4 accent-[#11BD6C] shrink-0">
                         <span class="text-xs sm:text-sm font-semibold text-wrenCharcoal">Интеграция встроенной техники</span>
                       </span>
-                      <span class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+15 000 ₽</span>
+                      <span data-opt-price="appliances" class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+15 000 ₽</span>
                     </label>
                     <label class="flex items-center justify-between gap-3 p-3.5 rounded-wren bg-wrenSurface border border-wrenBorder cursor-pointer hover:border-wrenGreen transition-colors">
                       <span class="flex items-center gap-3 min-w-0">
@@ -1549,7 +1567,7 @@ img, video { max-width: 100%; height: auto; }
                         <input type="checkbox" id="opt-install" onchange="toggleOption('install', this.checked)" checked class="w-4 h-4 accent-[#11BD6C] shrink-0">
                         <span class="text-xs sm:text-sm font-semibold text-wrenCharcoal">Доставка и чистый монтаж под ключ</span>
                       </span>
-                      <span class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+14 000 ₽</span>
+                      <span data-opt-price="install" class="font-heading font-bold text-xs text-wrenMuted tabular-nums shrink-0">+14 000 ₽</span>
                     </label>
                   </div>
                 </div>
@@ -1569,18 +1587,19 @@ img, video { max-width: 100%; height: auto; }
                   </div>
                   <div>
                     <label for="lead-phone-input" class="block text-xs font-semibold text-wrenMuted mb-1">Телефон</label>
-                    <input type="tel" name="phone" id="lead-phone-input" required placeholder="+7 (999) 000-00-00" oninput="updateLiveMaxPreview()" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
+                    <input type="tel" name="phone" id="lead-phone-input" required placeholder="+7 (999) 000-00-00" oninput="clearPhoneError(this); updateLiveMaxPreview()" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
+                    <div id="calc-phone-error" class="hidden text-[11px] font-semibold mt-1" style="color:#DC2626;">Введите корректный номер телефона (например, +7 999 123-45-67)</div>
                   </div>
                   <div>
                     <label for="lead-channel-input" class="block text-xs font-semibold text-wrenMuted mb-1">Удобный способ связи</label>
                     <select name="channel" id="lead-channel-input" onchange="updateLiveMaxPreview()" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
                       <option value="Написать в Max">Написать в Max</option>
                       <option value="Написать в Telegram">Написать в Telegram</option>
-                      <option value="Написать в WhatsApp">Написать в WhatsApp</option>
+                      <option value="Написать во ВКонтакте">Написать во ВКонтакте</option>
                       <option value="Позвонить по телефону">Позвонить по телефону</option>
                     </select>
                   </div>
-                  <button type="submit" class="w-full py-4 bg-wrenGreen hover:bg-wrenGreenHover text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider rounded-wren transition-colors shadow-sm">
+                  <button type="submit" id="calc-submit-btn" class="w-full py-4 bg-wrenGreen hover:bg-wrenGreenHover text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider rounded-wren transition-colors shadow-sm">
                     Получить расчёт и 3D-проект
                   </button>
                 </form>
@@ -1736,12 +1755,13 @@ img, video { max-width: 100%; height: auto; }
                   <input type="text" name="name" required placeholder="Имя" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-wrenMuted mb-1">Телефон</label>
-                  <input type="tel" name="phone" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
+                  <label for="booking-phone" class="block text-xs font-semibold text-wrenMuted mb-1">Телефон</label>
+                  <input type="tel" name="phone" id="booking-phone" required placeholder="+7 (999) 000-00-00" oninput="clearPhoneError(this)" class="w-full px-3.5 py-3 rounded-wren bg-wrenSurface border border-wrenBorder text-sm focus:outline-none focus:border-wrenGreen focus:bg-white transition-colors">
+                  <div id="measure-phone-error" class="hidden text-[11px] font-semibold mt-1" style="color:#DC2626;">Введите корректный номер телефона (например, +7 999 123-45-67)</div>
                 </div>
               </div>
 
-              <button type="submit" class="w-full py-4 bg-wrenGreen hover:bg-wrenGreenHover text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider rounded-wren transition-colors shadow-sm">
+              <button type="submit" id="measure-submit-btn" class="w-full py-4 bg-wrenGreen hover:bg-wrenGreenHover text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider rounded-wren transition-colors shadow-sm">
                 Записаться бесплатно
               </button>
             </form>
@@ -2024,28 +2044,24 @@ img, video { max-width: 100%; height: auto; }
                 <div class="micro-label text-[10px] font-bold text-wrenMuted">Телефон</div>
                 <a href="tel:+79991234567" class="font-heading font-extrabold text-xl sm:text-2xl text-wrenCharcoal hover:text-wrenGreen transition-colors tabular-nums js-brand-phone-link js-brand-phone">+7 (999) 123-45-67</a>
               </div>
+              <div id="contacts-city-row" class="hidden">
+                <div class="micro-label text-[10px] font-bold text-wrenMuted">Город</div>
+                <div class="font-semibold text-wrenCharcoal mt-0.5 js-brand-city"></div>
+              </div>
               <div>
                 <div class="micro-label text-[10px] font-bold text-wrenMuted">Замер и консультация</div>
-                <div class="font-semibold text-wrenCharcoal mt-0.5">Бесплатный выезд дизайнера на замер с образцами</div>
+                <div class="font-semibold text-wrenCharcoal mt-0.5 js-contacts-service">Бесплатный выезд дизайнера на замер с образцами</div>
               </div>
               <div>
                 <div class="micro-label text-[10px] font-bold text-wrenMuted">Часы работы</div>
-                <div class="font-semibold text-wrenCharcoal mt-0.5">Ежедневно с 09:00 до 21:00</div>
+                <div class="font-semibold text-wrenCharcoal mt-0.5 js-brand-hours">Ежедневно с 09:00 до 21:00</div>
               </div>
             </div>
 
             <div class="space-y-2.5 pt-2">
-              <div class="micro-label text-[10px] font-bold text-wrenMuted">Быстрая связь в мессенджерах</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button type="button" onclick="showToast('Чат Max — заглушка для подключения студии')" class="px-3.5 py-3 bg-maxBlue hover:opacity-90 text-white font-heading font-bold text-[11px] uppercase tracking-wider rounded-wren transition-all text-center">
-                  Написать в Max
-                </button>
-                <button type="button" onclick="showToast('Чат Telegram — заглушка для подключения студии')" class="px-3.5 py-3 btn-messenger-tg font-heading font-bold text-[11px] uppercase tracking-wider rounded-wren transition-all text-center">
-                  Написать в Telegram
-                </button>
-                <button type="button" onclick="showToast('Чат WhatsApp — заглушка для подключения студии')" class="px-3.5 py-3 btn-messenger-wa font-heading font-bold text-[11px] uppercase tracking-wider rounded-wren transition-all text-center">
-                  Написать в WhatsApp
-                </button>
+              <div class="micro-label text-[10px] font-bold text-wrenMuted">Быстрая связь в мессенджерах и соцсетях</div>
+              <div id="contacts-socials" class="flex flex-wrap gap-2.5">
+                <!-- Rendered dynamically from config.js (ВК, Max, Telegram) -->
               </div>
             </div>
           </div>
@@ -2066,8 +2082,8 @@ img, video { max-width: 100%; height: auto; }
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div class="font-heading font-extrabold text-sm text-wrenCharcoal uppercase js-brand-name">Студия Кухонь</div>
-              <div class="text-xs text-wrenMuted mt-1">Бесплатный выезд дизайнера на замер</div>
-              <div class="text-[11px] font-semibold text-wrenGreen mt-2">Собственное производство и монтаж под ключ</div>
+              <div class="text-xs text-wrenMuted mt-1 js-coverage-city">Бесплатный выезд дизайнера на замер</div>
+              <div class="text-[11px] font-semibold text-wrenGreen mt-2 js-brand-tagline">Собственное производство и монтаж под ключ</div>
             </div>
           </div>
         </div>
@@ -2102,13 +2118,10 @@ img, video { max-width: 100%; height: auto; }
         <div class="space-y-2 text-xs">
           <div class="font-heading font-bold text-white mb-2">Контакты</div>
           <a href="tel:+79991234567" class="block font-heading font-bold text-sm text-white hover:text-wrenGreen tabular-nums js-brand-phone-link js-brand-phone">+7 (999) 123-45-67</a>
-          <div class="text-white/65">Ежедневно 09:00 – 21:00</div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="showToast('Чат Max — заглушка для подключения студии')" class="text-white/80 hover:text-wrenGreen transition-colors">Max</button>
-            <span class="text-white/25">•</span>
-            <button type="button" onclick="showToast('Чат Telegram — заглушка для подключения студии')" class="text-white/80 hover:text-wrenGreen transition-colors">Telegram</button>
-            <span class="text-white/25">•</span>
-            <button type="button" onclick="showToast('Чат WhatsApp — заглушка для подключения студии')" class="text-white/80 hover:text-wrenGreen transition-colors">WhatsApp</button>
+          <div id="footer-city-row" class="hidden text-white/80 js-brand-city"></div>
+          <div class="text-white/65 js-brand-hours">Ежедневно 09:00 – 21:00</div>
+          <div id="footer-socials" class="flex flex-wrap gap-2 pt-1">
+            <!-- Rendered dynamically from config.js (ВК, Max, Telegram) -->
           </div>
         </div>
       </div>
@@ -2186,8 +2199,8 @@ img, video { max-width: 100%; height: auto; }
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
           </div>
           <div>
-            <h3 class="font-heading font-extrabold text-lg text-wrenCharcoal">Заявка отправлена!</h3>
-            <p class="text-xs text-wrenMuted">Менеджер свяжется с вами в течение 15 минут.</p>
+            <h3 id="lead-modal-title" class="font-heading font-extrabold text-lg text-wrenCharcoal">Заявка успешно отправлена!</h3>
+            <p id="lead-modal-subtitle" class="text-xs text-wrenMuted">Менеджер свяжется с вами в течение 15 минут.</p>
           </div>
         </div>
         <button onclick="closeLeadModal()" aria-label="Закрыть" class="text-wrenMuted hover:text-wrenCharcoal font-bold p-1">✕</button>
@@ -2196,7 +2209,7 @@ img, video { max-width: 100%; height: auto; }
       <div class="rounded-wren-lg overflow-hidden border border-maxBlue/30">
         <div class="bg-maxBlue text-white px-4 py-2 flex items-center justify-between gap-2 text-xs font-heading font-bold">
           <span class="truncate">Уведомление менеджеру (<span class="js-brand-name">Студия Кухонь</span>)</span>
-          <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded shrink-0">ДОСТАВЛЕНО</span>
+          <span id="lead-modal-status-badge" class="text-[10px] bg-white/20 px-2 py-0.5 rounded shrink-0">ОТПРАВЛЕНО</span>
         </div>
         <div class="bg-[#F0F4FA] p-3.5 sm:p-4">
           <div id="modal-max-text" class="bg-white rounded-wren p-3.5 text-xs font-mono whitespace-pre-line text-wrenCharcoal border border-slate-200 leading-relaxed break-words"></div>
@@ -2254,121 +2267,82 @@ img, video { max-width: 100%; height: auto; }
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 0. TELEGRAM AUTO-SEND CONFIG (оставьте пустыми для демо-режима)
+    // 0. LOAD STUDIO CONFIG FROM config.js (WITH SAFE FALLBACKS)
     // =========================================================================
-    const TG_BOT_TOKEN = '';
-    const TG_CHAT_ID = '';
+    const RAW_CONFIG = window.STUDIO_CONFIG || {};
+    const CONFIG = {
+      companyName: RAW_CONFIG.companyName || 'Студия Кухонь',
+      tagline: RAW_CONFIG.tagline || 'Собственное производство и монтаж под ключ',
+      city: (RAW_CONFIG.city || '').trim(),
+      workHours: RAW_CONFIG.workHours || 'Ежедневно 09:00 – 21:00',
+      phone: RAW_CONFIG.phone || '+7 (999) 123-45-67',
+      rating: RAW_CONFIG.rating || '4.9',
+      projectsCount: RAW_CONFIG.projectsCount || '140+',
+      seo: {
+        title: (RAW_CONFIG.seo && RAW_CONFIG.seo.title) || `${RAW_CONFIG.companyName || 'Студия Кухонь'} — Кухни на заказ напрямую с фабрики`,
+        description: (RAW_CONFIG.seo && RAW_CONFIG.seo.description) || 'Кухни на заказ напрямую с фабрики с точным расчётом цены за 60 секунд. Онлайн-калькулятор, бесплатный 3D-замер, рассрочка 0% и гарантия 5 лет.'
+      },
+      socials: {
+        vk: ((RAW_CONFIG.socials && RAW_CONFIG.socials.vk) || '').trim(),
+        max: ((RAW_CONFIG.socials && RAW_CONFIG.socials.max) || '').trim(),
+        telegram: ((RAW_CONFIG.socials && RAW_CONFIG.socials.telegram) || '').trim()
+      },
+      leads: {
+        web3formsKey: ((RAW_CONFIG.leads && RAW_CONFIG.leads.web3formsKey) || '').trim(),
+        telegramBotToken: ((RAW_CONFIG.leads && RAW_CONFIG.leads.telegramBotToken) || '').trim(),
+        telegramChatId: ((RAW_CONFIG.leads && RAW_CONFIG.leads.telegramChatId) || '').trim()
+      },
+      heroProject: {
+        title: (RAW_CONFIG.heroProject && RAW_CONFIG.heroProject.title) || 'Нордик Остров',
+        img: (RAW_CONFIG.heroProject && RAW_CONFIG.heroProject.img) || 'images/minimal.png',
+        priceFrom: (RAW_CONFIG.heroProject && RAW_CONFIG.heroProject.priceFrom) || 280000,
+        term: (RAW_CONFIG.heroProject && RAW_CONFIG.heroProject.term) || '21 день'
+      },
+      calculator: {
+        facadeRates: Object.assign({
+          'Пластик Soft-Touch / AGT': 42000,
+          'Эмаль матовая без ручек': 52000,
+          'Фрезерованный МДФ в эмали': 56000,
+          'Шпон ореха + эмаль': 64000
+        }, (RAW_CONFIG.calculator && RAW_CONFIG.calculator.facadeRates) || {}),
+        countertopPerMeter: (RAW_CONFIG.calculator && RAW_CONFIG.calculator.countertopPerMeter != null) ? Number(RAW_CONFIG.calculator.countertopPerMeter) : 5500,
+        countertopExtras: Object.assign({
+          'Постформинг': 0,
+          'HPL': 24000,
+          'Акриловый камень': 42000,
+          'Кварцевый агломерат': 68000
+        }, (RAW_CONFIG.calculator && RAW_CONFIG.calculator.countertopExtras) || {}),
+        hardwarePrices: Object.assign({
+          'Boyard': 0,
+          'Hettich': 18000,
+          'Blum': 38000
+        }, (RAW_CONFIG.calculator && RAW_CONFIG.calculator.hardwarePrices) || {}),
+        optionsPrices: Object.assign({
+          light: 10000,
+          appliances: 15000,
+          closers: 0,
+          install: 14000
+        }, (RAW_CONFIG.calculator && RAW_CONFIG.calculator.optionsPrices) || {}),
+        islandMultiplier: (RAW_CONFIG.calculator && RAW_CONFIG.calculator.islandMultiplier != null) ? Number(RAW_CONFIG.calculator.islandMultiplier) : 0.85,
+        rangeMinFactor: (RAW_CONFIG.calculator && RAW_CONFIG.calculator.rangeMinFactor != null) ? Number(RAW_CONFIG.calculator.rangeMinFactor) : 0.94,
+        rangeMaxFactor: (RAW_CONFIG.calculator && RAW_CONFIG.calculator.rangeMaxFactor != null) ? Number(RAW_CONFIG.calculator.rangeMaxFactor) : 1.07,
+        installmentMonths: (RAW_CONFIG.calculator && RAW_CONFIG.calculator.installmentMonths != null) ? Number(RAW_CONFIG.calculator.installmentMonths) : 12
+      }
+    };
 
     // =========================================================================
-    // 1. CATALOG DATA (6 PROJECTS WITH RELATIVE LOCAL IMAGES)
+    // 1. CATALOG DATA (FROM config.js)
     // =========================================================================
-    const PROJECTS = [
-      {
-        id: 1,
-        title: 'Нордик Остров',
-        style: 'Минимализм',
-        layout: 'С островом',
-        walls: { a: 3.4, b: 1.6, c: 1.4, island: true, islandLen: 1.8 },
-        dimensions: '3.4 м + остров 1.8 м',
-        facade: 'Эмаль матовая без ручек',
-        countertop: 'HPL',
-        hardware: 'Blum',
-        term: '21 день',
-        priceMin: 280000,
-        priceMax: 390000,
-        img: 'images/minimal.png',
-        desc: 'Просторный минимализм с островом: белая матовая эмаль без ручек, тёплые акценты под дуб и скрытый профиль Gola.'
-      },
-      {
-        id: 2,
-        title: 'Кашемир Софт',
-        style: 'Минимализм',
-        layout: 'Угловая',
-        walls: { a: 2.4, b: 1.5, c: 1.2, island: false, islandLen: 1.6 },
-        dimensions: '2.4 × 1.5 м',
-        facade: 'Пластик Soft-Touch / AGT',
-        countertop: 'Постформинг',
-        hardware: 'Hettich',
-        term: '21 день',
-        priceMin: 165000,
-        priceMax: 240000,
-        img: 'images/corner.png',
-        desc: 'Хит для современных квартир: угловая кухня в бархатистом пластике Soft-Touch оттенка кашемир с LED-подсветкой.'
-      },
-      {
-        id: 3,
-        title: 'Графит и Мрамор',
-        style: 'Минимализм',
-        layout: 'С островом',
-        walls: { a: 3.8, b: 1.8, c: 1.4, island: true, islandLen: 2.2 },
-        dimensions: '3.8 м + остров 2.2 м',
-        facade: 'Шпон ореха + эмаль',
-        countertop: 'Кварцевый агломерат',
-        hardware: 'Blum',
-        term: '26 дней',
-        priceMin: 420000,
-        priceMax: 580000,
-        img: 'images/premium.png',
-        desc: 'Премиальный проект: высокие пеналы в потолок, натуральный шпон ореха, монолитный остров и австрийская фурнитура Blum.'
-      },
-      {
-        id: 4,
-        title: 'Шалфей Классик',
-        style: 'Неоклассика',
-        layout: 'С островом',
-        walls: { a: 3.2, b: 1.8, c: 1.4, island: true, islandLen: 1.8 },
-        dimensions: '3.2 м + остров 1.8 м',
-        facade: 'Фрезерованный МДФ в эмали',
-        countertop: 'Акриловый камень',
-        hardware: 'Hettich',
-        term: '24 дня',
-        priceMin: 310000,
-        priceMax: 450000,
-        img: 'images/neoclassic.jpg',
-        desc: 'Элегантная неоклассика с филёнчатыми фасадами благородного шалфейного оттенка и каменной столешницей.'
-      },
-      {
-        id: 5,
-        title: 'Индустриальный Лофт',
-        style: 'Лофт',
-        layout: 'Прямая',
-        walls: { a: 3.8, b: 1.6, c: 1.4, island: false, islandLen: 1.8 },
-        dimensions: '3.8 м',
-        facade: 'Шпон ореха + эмаль',
-        countertop: 'HPL',
-        hardware: 'Hettich',
-        term: '23 дня',
-        priceMin: 240000,
-        priceMax: 340000,
-        img: 'images/loft.png',
-        desc: 'Выразительный лофт: матовый графит, тёплый орех, открытые полки и износостойкая столешница HPL.'
-      },
-      {
-        id: 6,
-        title: 'Светлый Сканди',
-        style: 'Сканди',
-        layout: 'П-образная',
-        walls: { a: 2.2, b: 1.6, c: 1.4, island: false, islandLen: 1.6 },
-        dimensions: '1.6 × 2.2 × 1.4 м',
-        facade: 'Пластик Soft-Touch / AGT',
-        countertop: 'Постформинг',
-        hardware: 'Boyard',
-        term: '21 день',
-        priceMin: 195000,
-        priceMax: 275000,
-        img: 'images/scandi.png',
-        desc: 'Уютная П-образная кухня в скандинавском стиле: светлые фасады, тёплая дубовая столешница и максимум хранения.'
-      }
-    ];
+    const PROJECTS = Array.isArray(RAW_CONFIG.projects) && RAW_CONFIG.projects.length ? RAW_CONFIG.projects : [];
 
     // =========================================================================
     // 2. STATE
     // =========================================================================
     const DEFAULT_BRAND = {
-      name: 'Студия Кухонь',
-      phone: '+7 (999) 123-45-67',
-      rating: '4.9',
-      projects: '140+'
+      name: CONFIG.companyName,
+      phone: CONFIG.phone,
+      rating: CONFIG.rating,
+      projects: CONFIG.projectsCount
     };
 
     const state = {
@@ -2616,7 +2590,7 @@ img, video { max-width: 100%; height: auto; }
       let total = c.wallA;
       if (c.layout === 'Угловая') total += c.wallB;
       if (c.layout === 'П-образная') total += c.wallB + c.wallC;
-      if (c.hasIsland) total += c.islandLen * 0.85;
+      if (c.hasIsland) total += c.islandLen * CONFIG.calculator.islandMultiplier;
       return total;
     }
 
@@ -2631,38 +2605,47 @@ img, video { max-width: 100%; height: auto; }
 
     function computeBreakdown() {
       const c = state.calc;
+      const cfg = CONFIG.calculator;
       const meters = getTotalMeters();
-      const facadeRate = {
-        'Пластик Soft-Touch / AGT': 42000,
-        'Эмаль матовая без ручек': 52000,
-        'Фрезерованный МДФ в эмали': 56000,
-        'Шпон ореха + эмаль': 64000
-      }[c.facade] || 42000;
+      const facadeRate = cfg.facadeRates[c.facade] != null ? cfg.facadeRates[c.facade] : 42000;
+      const countertopExtra = cfg.countertopExtras[c.countertop] != null ? cfg.countertopExtras[c.countertop] : 0;
+      const countertopCost = Math.round(meters * cfg.countertopPerMeter) + countertopExtra;
+      const hardwareBase = cfg.hardwarePrices[c.hardware] != null ? cfg.hardwarePrices[c.hardware] : 0;
 
-      const countertopCost = {
-        'Постформинг': Math.round(meters * 5500),
-        'HPL': Math.round(meters * 5500) + 24000,
-        'Акриловый камень': Math.round(meters * 5500) + 42000,
-        'Кварцевый агломерат': Math.round(meters * 5500) + 68000
-      }[c.countertop] || 22000;
-
-      const hardwareBase = {
-        'Boyard': 0,
-        'Hettich': 18000,
-        'Blum': 38000
-      }[c.hardware] || 0;
-
-      const extrasCost = (c.options.light ? 10000 : 0) + (c.options.appliances ? 15000 : 0);
+      const extrasCost =
+        (c.options.light ? (cfg.optionsPrices.light || 0) : 0) +
+        (c.options.appliances ? (cfg.optionsPrices.appliances || 0) : 0) +
+        (c.options.closers ? (cfg.optionsPrices.closers || 0) : 0);
       const furnitureCost = Math.round((facadeRate * meters) / 1000) * 1000;
       const hardwareTotal = hardwareBase + extrasCost;
-      const installCost = c.options.install ? 14000 : 0;
+      const installCost = c.options.install ? (cfg.optionsPrices.install || 0) : 0;
 
       const subtotal = furnitureCost + countertopCost + hardwareTotal + installCost;
-      const minP = Math.round((subtotal * 0.94) / 1000) * 1000;
-      const maxP = Math.round((subtotal * 1.07) / 1000) * 1000;
-      const monthly = Math.round((minP / 12) / 100) * 100;
+      const minP = Math.round((subtotal * cfg.rangeMinFactor) / 1000) * 1000;
+      const maxP = Math.round((subtotal * cfg.rangeMaxFactor) / 1000) * 1000;
+      const months = cfg.installmentMonths || 12;
+      const monthly = Math.round((minP / months) / 100) * 100;
 
-      return { furnitureCost, countertopCost, hardwareTotal, installCost, minP, maxP, monthly };
+      return { furnitureCost, countertopCost, hardwareTotal, installCost, subtotal, minP, maxP, monthly, meters };
+    }
+
+    function syncCalculatorPriceLabels() {
+      const cfg = CONFIG.calculator;
+      document.querySelectorAll('[data-ct-price]').forEach(el => {
+        const key = el.getAttribute('data-ct-price');
+        const val = cfg.countertopExtras[key] || 0;
+        el.textContent = val > 0 ? `+${fmtPrice(val)} ₽` : 'В базе';
+      });
+      document.querySelectorAll('[data-hw-price]').forEach(el => {
+        const key = el.getAttribute('data-hw-price');
+        const val = cfg.hardwarePrices[key] || 0;
+        el.textContent = val > 0 ? `+${fmtPrice(val)} ₽` : 'В базе';
+      });
+      document.querySelectorAll('[data-opt-price]').forEach(el => {
+        const key = el.getAttribute('data-opt-price');
+        const val = cfg.optionsPrices[key] || 0;
+        el.textContent = val > 0 ? `+${fmtPrice(val)} ₽` : 'Включено';
+      });
     }
 
     function syncWallVisibility() {
@@ -2853,29 +2836,36 @@ img, video { max-width: 100%; height: auto; }
       goToCalcStep(2);
     }
 
-    function buildCalculatorMaxMessage(name, phone, channel) {
-      const b = computeBreakdown();
+    function getSelectedOptionNames() {
       const c = state.calc;
       const opts = [];
       if (c.options.light) opts.push('LED-подсветка');
       if (c.options.appliances) opts.push('Встроенная техника');
       if (c.options.closers) opts.push('Доводчики');
       if (c.options.install) opts.push('Доставка и монтаж');
+      return opts;
+    }
+
+    function buildCalculatorMaxMessage(name, phone, channel) {
+      const b = computeBreakdown();
+      const c = state.calc;
+      const opts = getSelectedOptionNames();
+      const cityLine = CONFIG.city ? `\n📍 Город: ${CONFIG.city}` : '';
 
       return `🔥 ЗАЯВКА С КАЛЬКУЛЯТОРА (${state.brand.name})
 
 👤 Клиент: ${name || 'Имя клиента'}
 📞 Телефон: ${phone || '+7 (999) 000-00-00'}
-💬 Связь: ${channel || 'Написать в Max'}
+💬 Связь: ${channel || 'Написать в Max'}${cityLine}
 
-📐 Планировка: ${c.layout} (${getDimensionsText()})
+📐 Планировка: ${c.layout} (${getDimensionsText()}, ~${b.meters.toFixed(1)} пог. м)
 🪵 Фасады: ${c.facade}
 🪨 Столешница: ${c.countertop}
 ⚙️ Фурнитура: ${c.hardware}
 ➕ Опции: ${opts.length ? opts.join(', ') : 'Базовые'}
 
-💰 Ориентир бюджета: ${fmtPrice(b.minP)} — ${fmtPrice(b.maxP)} ₽
-💳 Рассрочка 12 мес.: от ${fmtPrice(b.monthly)} ₽/мес
+💰 Примерная стоимость: ${fmtPrice(b.minP)} — ${fmtPrice(b.maxP)} ₽
+💳 Рассрочка ${CONFIG.calculator.installmentMonths} мес.: от ${fmtPrice(b.monthly)} ₽/мес
 🎁 Бонус: Бесплатный выезд дизайнера на замер и 3D-проект`;
     }
 
@@ -2889,42 +2879,204 @@ img, video { max-width: 100%; height: auto; }
     }
 
     // =========================================================================
-    // 6. FORMS & MODALS
+    // 6. PHONE VALIDATION, DUAL-CHANNEL DELIVERY (WEB3FORMS + TELEGRAM) & MODALS
     // =========================================================================
-    function submitLeadForm(event, type) {
+    function clearPhoneError(input) {
+      if (!input) return;
+      input.classList.remove('input-error');
+      const errId = input.id === 'lead-phone-input' ? 'calc-phone-error' : 'measure-phone-error';
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.classList.add('hidden');
+    }
+
+    function isValidPhone(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return false;
+      if (/[a-zA-Zа-яА-ЯёЁ]/.test(trimmed)) return false;
+      const digits = trimmed.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 15) return false;
+      if (digits.length === 11 && !trimmed.startsWith('+') && !/^[78]/.test(digits)) return false;
+      if (/^(\d)\1{6,}$/.test(digits.slice(-10))) return false;
+      return true;
+    }
+
+    function validatePhoneInput(form, type) {
+      const phoneInput = form.querySelector('input[name="phone"]');
+      if (!phoneInput) return true;
+      const errId = type === 'calculator' ? 'calc-phone-error' : 'measure-phone-error';
+      const errEl = document.getElementById(errId);
+      if (!isValidPhone(phoneInput.value)) {
+        phoneInput.classList.add('input-error');
+        if (errEl) errEl.classList.remove('hidden');
+        phoneInput.focus();
+        showToast('Введите корректный номер телефона (например, +7 999 123-45-67)');
+        return false;
+      }
+      clearPhoneError(phoneInput);
+      return true;
+    }
+
+    async function sendToWeb3Forms(web3formsKey, payload) {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          ...payload
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) {
+        throw new Error(data.message || `Web3Forms HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    async function sendToTelegram(botToken, chatId, text) {
+      const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: text
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.description || `Telegram HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    async function dispatchLeadChannels(web3Payload, messageText) {
+      const { web3formsKey, telegramBotToken, telegramChatId } = CONFIG.leads;
+      const tasks = [];
+      const labels = [];
+
+      if (web3formsKey) {
+        labels.push('почту');
+        tasks.push(sendToWeb3Forms(web3formsKey, web3Payload));
+      }
+      if (telegramBotToken && telegramChatId) {
+        labels.push('Telegram');
+        tasks.push(sendToTelegram(telegramBotToken, telegramChatId, messageText));
+      }
+
+      if (!tasks.length) {
+        return { mode: 'demo', succeeded: [], failed: [] };
+      }
+
+      const settled = await Promise.allSettled(tasks);
+      const succeeded = [];
+      const failed = [];
+      settled.forEach((r, idx) => {
+        if (r.status === 'fulfilled') succeeded.push(labels[idx]);
+        else failed.push(labels[idx]);
+      });
+
+      return { mode: 'live', succeeded, failed };
+    }
+
+    async function submitLeadForm(event, type) {
       event.preventDefault();
-      const fd = new FormData(event.target);
-      const name = fd.get('name');
-      const phone = fd.get('phone');
+      const form = event.target;
+      if (!validatePhoneInput(form, type)) return;
+
+      const fd = new FormData(form);
+      const name = (fd.get('name') || '').toString().trim();
+      const phone = (fd.get('phone') || '').toString().trim();
       let msg = '';
+      let web3Payload = {};
 
       if (type === 'calculator') {
-        msg = buildCalculatorMaxMessage(name, phone, fd.get('channel'));
+        const channel = (fd.get('channel') || 'Написать в Max').toString();
+        const b = computeBreakdown();
+        const c = state.calc;
+        const opts = getSelectedOptionNames();
+        msg = buildCalculatorMaxMessage(name, phone, channel);
+        web3Payload = {
+          subject: `Заявка с калькулятора — ${state.brand.name}`,
+          from_name: state.brand.name,
+          'Тип заявки': 'Онлайн-калькулятор кухни',
+          'Имя клиента': name,
+          'Телефон': phone,
+          'Удобный способ связи': channel,
+          ...(CONFIG.city ? { 'Город': CONFIG.city } : {}),
+          'Форма кухни': c.layout,
+          'Размеры': `${getDimensionsText()} (~${b.meters.toFixed(1)} пог. м)`,
+          'Фасады': c.facade,
+          'Столешница': c.countertop,
+          'Фурнитура': c.hardware,
+          'Доп. опции': opts.length ? opts.join(', ') : 'Базовые',
+          'Примерная стоимость': `${fmtPrice(b.minP)} — ${fmtPrice(b.maxP)} ₽`,
+          'Рассрочка 0%': `от ${fmtPrice(b.monthly)} ₽/мес (${CONFIG.calculator.installmentMonths} мес.)`,
+          message: msg
+        };
       } else {
+        const format = (fd.get('format') || '').toString();
+        const date = (fd.get('date') || '').toString();
+        const timeSlot = (fd.get('timeSlot') || '').toString();
+        const cityLine = CONFIG.city ? `\n📍 Город: ${CONFIG.city}` : '';
         msg = `📏 ЗАПИСЬ НА БЕСПЛАТНЫЙ ЗАМЕР (${state.brand.name})
 
 👤 Клиент: ${name}
-📞 Телефон: ${phone}
-📍 Формат: ${fd.get('format')}
-📅 Дата: ${fd.get('date')}
-⏰ Время: ${fd.get('timeSlot')}`;
+📞 Телефон: ${phone}${cityLine}
+📍 Формат: ${format}
+📅 Дата: ${date}
+⏰ Время: ${timeSlot}`;
+        web3Payload = {
+          subject: `Запись на бесплатный замер — ${state.brand.name}`,
+          from_name: state.brand.name,
+          'Тип заявки': 'Бесплатный замер и 3D-проект',
+          'Имя клиента': name,
+          'Телефон': phone,
+          ...(CONFIG.city ? { 'Город': CONFIG.city } : {}),
+          'Формат встречи': format,
+          'Дата': date,
+          'Интервал времени': timeSlot,
+          message: msg
+        };
       }
 
-      if (TG_BOT_TOKEN && TG_CHAT_ID) {
-        fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TG_CHAT_ID,
-            text: msg
-          })
-        }).catch(() => {});
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем заявку...';
+      }
+
+      const delivery = await dispatchLeadChannels(web3Payload, msg);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+
+      const titleEl = document.getElementById('lead-modal-title');
+      const subEl = document.getElementById('lead-modal-subtitle');
+      const badgeEl = document.getElementById('lead-modal-status-badge');
+
+      if (delivery.mode === 'demo') {
+        if (titleEl) titleEl.textContent = 'Заявка успешно сформирована!';
+        if (subEl) subEl.textContent = 'Мы получили ваши параметры. Менеджер свяжется с вами в ближайшее время.';
+        if (badgeEl) badgeEl.textContent = 'ГОТОВО';
+      } else if (delivery.succeeded.length > 0) {
+        if (titleEl) titleEl.textContent = 'Заявка успешно отправлена!';
+        if (subEl) subEl.textContent = `Заявка доставлена (${delivery.succeeded.join(' и ')}). Менеджер свяжется с вами в ближайшее время.`;
+        if (badgeEl) badgeEl.textContent = 'ДОСТАВЛЕНО';
+      } else {
+        if (titleEl) titleEl.textContent = 'Заявка сформирована';
+        if (subEl) subEl.textContent = `Не удалось отправить автоматически — скопируйте текст ниже или позвоните: ${state.brand.phone}`;
+        if (badgeEl) badgeEl.textContent = 'ОФЛАЙН';
       }
 
       document.getElementById('modal-max-text').textContent = msg;
       document.getElementById('lead-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      event.target.reset();
+      form.reset();
       updateLiveMaxPreview();
     }
 
@@ -2990,9 +3142,84 @@ img, video { max-width: 100%; height: auto; }
     // =========================================================================
     const BRAND_STORAGE_KEY = 'studio_kitchen_demo_v1';
 
+    function renderSocialLinks() {
+      const items = [
+        { key: 'max', label: 'Написать в Max', shortLabel: 'Max', url: CONFIG.socials.max, btnClass: 'bg-maxBlue hover:opacity-90 text-white' },
+        { key: 'telegram', label: 'Написать в Telegram', shortLabel: 'Telegram', url: CONFIG.socials.telegram, btnClass: 'btn-messenger-tg' },
+        { key: 'vk', label: 'ВКонтакте', shortLabel: 'ВКонтакте', url: CONFIG.socials.vk, btnClass: 'btn-messenger-vk' }
+      ];
+      const hasRealLink = items.some(item => Boolean(item.url));
+      const activeItems = hasRealLink ? items.filter(item => Boolean(item.url)) : items;
+
+      const contactsBox = document.getElementById('contacts-socials');
+      if (contactsBox) {
+        contactsBox.innerHTML = activeItems.map(item => {
+          const base = `flex-1 min-w-fit px-4 py-3 ${item.btnClass} font-heading font-bold text-[11px] uppercase tracking-wider rounded-wren transition-all text-center inline-flex items-center justify-center whitespace-nowrap`;
+          if (item.url) {
+            return `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="${base}">${item.label}</a>`;
+          }
+          return `<button type="button" onclick="showToast('Укажите ссылку на ${item.shortLabel} в файле config.js')" class="${base}">${item.label}</button>`;
+        }).join('');
+      }
+
+      const footerBox = document.getElementById('footer-socials');
+      if (footerBox) {
+        footerBox.innerHTML = activeItems.map(item => {
+          if (item.url) {
+            return `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-wrenGreen transition-colors">${item.shortLabel}</a>`;
+          }
+          return `<button type="button" onclick="showToast('Укажите ссылку на ${item.shortLabel} в файле config.js')" class="text-white/80 hover:text-wrenGreen transition-colors">${item.shortLabel}</button>`;
+        }).join('<span class="text-white/25">•</span>');
+      }
+    }
+
+    function applyConfigStaticUI() {
+      // SEO meta description
+      const metaDesc = document.getElementById('meta-description');
+      if (metaDesc && CONFIG.seo.description) {
+        metaDesc.setAttribute('content', CONFIG.seo.description);
+      }
+
+      // Tagline, work hours, optional city
+      document.querySelectorAll('.js-brand-tagline').forEach(el => el.textContent = CONFIG.tagline);
+      document.querySelectorAll('.js-brand-hours').forEach(el => el.textContent = CONFIG.workHours);
+      document.querySelectorAll('.js-brand-hero-badge').forEach(el => {
+        el.textContent = CONFIG.city ? `${CONFIG.city} • ${CONFIG.tagline}` : CONFIG.tagline;
+      });
+
+      const cityRow = document.getElementById('contacts-city-row');
+      const footerCityRow = document.getElementById('footer-city-row');
+      if (CONFIG.city) {
+        document.querySelectorAll('.js-brand-city').forEach(el => el.textContent = CONFIG.city);
+        if (cityRow) cityRow.classList.remove('hidden');
+        if (footerCityRow) footerCityRow.classList.remove('hidden');
+        document.querySelectorAll('.js-coverage-city').forEach(el => {
+          el.textContent = `Бесплатный выезд дизайнера на замер (${CONFIG.city})`;
+        });
+      }
+
+      // Hero project card from config.js
+      const heroImg = document.getElementById('hero-project-img');
+      if (heroImg && CONFIG.heroProject.img) {
+        heroImg.src = CONFIG.heroProject.img;
+        heroImg.alt = `Кухня ${CONFIG.heroProject.title}`;
+      }
+      document.querySelectorAll('.js-hero-title').forEach(el => el.textContent = `Проект «${CONFIG.heroProject.title}»`);
+      document.querySelectorAll('.js-hero-price').forEach(el => el.textContent = `от ${fmtPrice(CONFIG.heroProject.priceFrom)} ₽`);
+      document.querySelectorAll('.js-hero-term').forEach(el => el.textContent = CONFIG.heroProject.term);
+
+      syncCalculatorPriceLabels();
+      renderSocialLinks();
+    }
+
     function applyBrand() {
       const b = state.brand;
-      document.title = `${b.name} — Кухни на заказ напрямую с фабрики`;
+      const seoTitle = CONFIG.seo.title || `${b.name} — Кухни на заказ напрямую с фабрики`;
+      document.title = b.name === CONFIG.companyName
+        ? seoTitle
+        : seoTitle.includes(CONFIG.companyName)
+          ? seoTitle.replace(CONFIG.companyName, b.name)
+          : `${b.name} — Кухни на заказ напрямую с фабрики`;
       const initial = (b.name.trim()[0] || 'С').toUpperCase();
       document.querySelectorAll('.js-brand-initial').forEach(el => el.textContent = initial);
       document.querySelectorAll('.js-brand-name').forEach(el => el.textContent = b.name);
@@ -3072,6 +3299,7 @@ img, video { max-width: 100%; height: auto; }
     // 9. INIT
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      applyConfigStaticUI();
       loadBrand();
       renderHomeProjects();
       renderCatalog();
